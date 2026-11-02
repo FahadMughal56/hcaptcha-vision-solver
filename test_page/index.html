@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local hCaptcha Test Page</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 640px; margin: 48px auto; padding: 0 16px; line-height: 1.5;
+    }
+    h1 { font-size: 1.4rem; }
+    .card { border: 1px solid #8884; border-radius: 10px; padding: 24px; margin-top: 24px; }
+    code { background: #8882; padding: 1px 5px; border-radius: 4px; }
+    .note { font-size: .9rem; opacity: .8; }
+  </style>
+  <!-- hCaptcha JS API -->
+  <script src="https://js.hcaptcha.com/1/api.js?hl=en" async defer></script>
+</head>
+<body>
+  <h1>Local hCaptcha test page</h1>
+  <p class="note">
+    A minimal page that embeds a real hCaptcha widget so you can test the solver
+    against challenges <strong>you control</strong>, served from your own machine.
+  </p>
+
+  <div class="card">
+    <form action="#" method="POST">
+      <!--
+        Replace data-sitekey with YOUR OWN sitekey from dashboard.hcaptcha.com.
+        For varied, guaranteed challenges, set the sitekey's difficulty to
+        "Always Challenge" and add `localhost` to its allowed hostnames.
+
+        The value below is hCaptcha's official TEST sitekey. It renders a widget
+        but is configured to always pass, so it will NOT exercise the solver on
+        real image challenges — swap in your own sitekey for that.
+      -->
+      <div class="h-captcha"
+           data-sitekey="10000000-ffff-ffff-ffff-000000000001"></div>
+      <br />
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <p class="note">
+    Serve this folder and point the solver at it:
+  </p>
+  <pre class="note"><code>python -m http.server 8000 --directory test_page
+python main.py http://localhost:8000</code></pre>
+
+  <p class="note">
+    Only test sitekeys you own. See the project README for the authorized-use policy.
+  </p>
+</body>
+</html>

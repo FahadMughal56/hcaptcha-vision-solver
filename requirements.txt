@@ -1,0 +1,13 @@
+# Browser automation (stealth Firefox fork, wraps Playwright)
+camoufox[geoip]==0.5.8
+playwright==1.62.0
+
+# Local Ollama vision model client
+ollama==0.6.0
+
+# Claude (Anthropic API) vision backend — optional, only needed when
+# config.VISION_BACKEND == "claude".
+anthropic==2.0.0
+
+# Image handling / cropping
+Pillow==11.3.0

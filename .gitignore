@@ -1,0 +1,33 @@
+# --- Secrets (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# --- Virtualenv ---
+venv/
+.venv/
+env/
+
+# --- Camoufox / Playwright browser binaries (fetched separately, ~1.3 GB) ---
+# Users run `python -m camoufox fetch` themselves.
+
+# --- Runtime output / debug artifacts ---
+debug/
+*.log
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+
+# --- OS ---
+.DS_Store
+Thumbs.db
