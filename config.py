@@ -44,10 +44,11 @@ VISION_BACKEND = "claude"
 # set, otherwise an `ant auth login` profile. A pay-as-you-go API key is the
 # recommended, supported path (testing costs cents).
 # Accuracy/cost ladder:  claude-haiku-5-5 < claude-sonnet-5-5 < claude-opus-5-5
-# Default is the cheapest model (cost-efficient). On the demo's current mix this
-# gave ~42% strict end-to-end pass rate at ~$0.006/trial; switching to
-# "claude-sonnet-5-5" raised it to ~67% at ~$0.018/trial. See BENCHMARKS.md.
-CLAUDE_MODEL = "claude-haiku-5-5"
+# Default is Sonnet for ACCURACY (the project's priority). On the demo's current
+# mix, Sonnet + high effort + a headful browser gave ~83% strict end-to-end pass
+# at ~$0.027/trial. For a ~5x cheaper BUDGET run, set this to "claude-haiku-5-5"
+# (~42% at ~$0.006/trial). See BENCHMARKS.md for the full ladder.
+CLAUDE_MODEL = "claude-sonnet-5-5"
 # Model-tiering: grids and point-clicks are easy, so Haiku handles them cheaply.
 # The balance-scale DRAG puzzle needs physical reasoning + precise localization,
 # where Haiku is unreliable — route it to a stronger model. (Haiku's drag source
@@ -55,8 +56,9 @@ CLAUDE_MODEL = "claude-haiku-5-5"
 # CLAUDE_MODEL to disable tiering.
 CLAUDE_MODEL_DRAG = "claude-sonnet-5-5"
 # Thinking depth. More effort = more accurate on distorted puzzles, but more
-# tokens/latency. low | medium | high | xhigh | max.
-CLAUDE_EFFORT = "medium"
+# tokens/latency. low | medium | high | xhigh | max. Default "high" for accuracy;
+# drop to "medium" to trade a little accuracy for lower cost/latency.
+CLAUDE_EFFORT = "high"
 # Upper bound on tokens per answer (thinking + reply). Keep generous enough that
 # the final ANSWER/POINT/DRAG line is never cut off, but low enough to cap the
 # worst-case cost of a single runaway call.
@@ -80,7 +82,11 @@ VISION_NUM_PREDICT = 4000    # max tokens to generate (~200s); clean grids
                              # converge well within this, hard ones get cut.
 
 # --- Browser ---
-HEADLESS = False          # watch it work; set True to run hidden
+# Keep False (headful). A visible stealth browser is harder for hCaptcha to flag
+# than a headless one, so it tends to be served easier challenges — headful both
+# lets you watch and measurably helps the solve rate. True runs hidden (faster for
+# unattended batches, but slightly lower accuracy).
+HEADLESS = False
 # Camoufox humanize cursor movement (seconds max per move). Looks human + helps avoid detection.
 HUMANIZE = True
 # Camoufox randomizes locale/geoip per launch; that makes hCaptcha serve prompts

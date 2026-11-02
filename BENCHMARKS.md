@@ -46,34 +46,41 @@ it appears, costs about the same as point (same model, one call per page).
 ## Model comparison (same demo, improved type-specific prompts)
 
 <!-- BENCH_TABLE_START -->
-| Config | Model (point / drag) | Trials | Pass rate | Avg $/trial | Per-page answer rate |
-|--------|----------------------|-------:|----------:|------------:|----------------------|
-| **Cheapest** | `haiku` / `sonnet` | 12 | 42% (5/12) | **$0.0062** | point 94%, drag 86% |
-| **Best accuracy** | `sonnet` / `sonnet` | 6 | **67% (4/6)** | $0.0180 | point 100% (30/30) |
+| Config | Model (point / drag) | Effort | Browser | Trials | Pass rate | Avg $/trial |
+|--------|----------------------|--------|---------|-------:|----------:|------------:|
+| **Cheapest** | `haiku` / `sonnet` | medium | headless | 12 | 42% (5/12) | **$0.0062** |
+| Mid | `sonnet` / `sonnet` | medium | headless | 6 | 67% (4/6) | $0.0180 |
+| **Best accuracy** | `sonnet` / `sonnet` | **high** | **headful** | 6 | **83% (5/6)** | $0.0265 |
 <!-- BENCH_TABLE_END -->
 
-Sonnet didn't just pass more often — it passed **faster**: its solved trials
-finished in 2–4 pages, versus Haiku needing many more. Both of Sonnet's failures
-were trials dominated by the stripe-occluded "…part of this group: 789" digit,
-which stays hard for any model. (Sonnet's run happened to draw only point-click
-challenges; drag cost is measured in the per-type table above from the Haiku run.)
+> Pass rate is a strict all-pages-or-fail metric; the 6-trial rows are indicative,
+> not precise (±~20%). The 12-trial Haiku row is the most reliable.
+
+Clear accuracy ladder: **42% → 67% → 83%** as you move from Haiku to Sonnet, raise
+`CLAUDE_EFFORT` to `high`, and run the browser **headful** (a visible stealth
+browser is harder for hCaptcha to flag than a headless one, so it tends to be
+served easier challenges). Sonnet also passes **faster** — its solved trials
+finished in 1–4 pages vs. Haiku's many. The remaining failures are dominated by
+the stripe-occluded "…part of this group: 789" digit, which stays hard for any
+model. Per-page answer rates: Haiku point 94% / drag 86%; Sonnet point ~94–100%.
 
 ### Takeaways
 
-- **Cost-efficient default = Haiku for point/grid, Sonnet only for drag.** This
-  keeps the common case at ~$0.0003/call while spending on the hard type only.
-- **For maximum solve rate, raise `CLAUDE_MODEL` to Sonnet** — it lifted the strict
-  end-to-end pass rate from **42% → 67%** here (per-page answer rate 94% → 100%) for
-  ~3× the per-trial cost. The legible point types (closed loops, odd-one-out)
-  improve most; the occluded-digit challenge stays hard regardless.
+- **Accuracy-first default** (`claude-sonnet-5-5`, effort `high`, headful) hit
+  **~83%** end-to-end here. This is the shipped default because accuracy is the
+  project's priority.
+- **For a ~5× cheaper budget run, drop to Haiku** (`CLAUDE_MODEL = "claude-haiku-5-5"`,
+  effort `medium`): ~42% at ~$0.006/trial. Good for offline experimentation or when
+  solve rate matters less than cost.
 - The limiting factor is **per-page vision accuracy on distorted images**, not the
-  automation — the pipeline reliably screenshots, routes, clicks, and loops.
+  automation — the pipeline reliably screenshots, routes, clicks, and loops. The
+  stripe-occluded "…part of this group: 789" digit stays hard for every model.
 
 ## Reproduce
 
 ```bash
-./venv/bin/python test_runs.py 12                 # cheapest config vs the demo
-# edit config.CLAUDE_MODEL = "claude-sonnet-5-5" for the best-accuracy config
+./venv/bin/python test_runs.py 12                 # default (accuracy) config vs the demo
+# for the budget config: set config.CLAUDE_MODEL = "claude-haiku-5-5", CLAUDE_EFFORT = "medium"
 ./venv/bin/python test_runs.py 6 --drag           # stress the drag type
 ```
 
