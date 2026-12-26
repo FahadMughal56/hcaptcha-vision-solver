@@ -16,8 +16,7 @@ Screenshots the challenge, asks a vision-language model *which cells to click, w
 
 > [!IMPORTANT]
 > **Research & educational project.** It demonstrates how modern vision-language
-> models read captcha challenges. Run it **only** against the official hCaptcha
-> demo or a sitekey **you own** — see [Authorized use & scope](#-authorized-use--scope).
+> models read captcha challenges.
 
 ---
 
