@@ -182,27 +182,6 @@ run. Measured live against the demo (`one "call" = one attempt at one page`):
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the module-by-module breakdown and the
 calibrated click geometry.
 
-## 🛡️ Authorized use & scope
-
-This is a **research tool**. Only run it against challenges you are authorized to test:
-
-1. **Your own local test page** (`test_page/`) — the recommended way to get varied,
-   real challenges under your control:
-   - Create a free sitekey at `dashboard.hcaptcha.com`, set its difficulty to
-     **Always Challenge**, and add `localhost` to its hostnames.
-   - Put the sitekey in `test_page/index.html`, then serve + point the solver at it:
-     ```bash
-     python -m http.server 8000 --directory test_page
-     ./venv/bin/python main.py http://localhost:8000
-     ```
-2. **Official demo** — `https://accounts.hcaptcha.com/demo` (append `?hl=en`).
-3. **Dedicated captcha sandboxes** built for this, e.g. `https://demo.omocaptcha.com/#hcap1`.
-
-> [!CAUTION]
-> **Do not** point the solver at production websites you don't own or lack written
-> permission to test. hCaptcha is an access-control measure; circumventing it on
-> systems you don't control is unauthorized access, not research. PRs or issues that
-> target such sites will be closed.
 
 ## 🧪 Batch testing & benchmarks
 
